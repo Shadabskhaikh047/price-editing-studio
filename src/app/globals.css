@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+/* ── Design-system tokens (from Stitch export) ───────────────────── */
+@theme inline {
+  /* Colour palette — "Obsidian Kinetic" */
+  --color-background: #121414;
+  --color-surface: #121414;
+  --color-surface-dim: #121414;
+  --color-surface-bright: #38393a;
+  --color-surface-lowest: #0d0f0f;
+  --color-surface-low: #1a1c1c;
+  --color-surface-container: #1e2020;
+  --color-surface-high: #282a2b;
+  --color-surface-highest: #333535;
+  --color-on-surface: #e2e2e2;
+  --color-on-surface-variant: #e3bfb3;
+  --color-primary: #ffb59c;
+  --color-on-primary: #5c1900;
+  --color-primary-container: #ff5f1f;
+  --color-on-primary-container: #561700;
+  --color-primary-fixed: #ffdbcf;
+  --color-outline: #aa897f;
+  --color-outline-variant: #5b4138;
+  --color-error: #ffb4ab;
+
+  /* Font families */
+  --font-display: "Syne", sans-serif;
+  --font-body: "Inter", sans-serif;
+  --font-mono: "JetBrains Mono", monospace;
+}
+
+/* ── Base ─────────────────────────────────────────────────────────── */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-on-surface);
+  font-family: var(--font-body);
+}
+
+/* ── Glass panel utility ──────────────────────────────────────────── */
+.glass-panel {
+  background-color: rgb(26 26 26 / 0.5);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgb(255 255 255 / 0.1);
+}
+
+/* ── Video card hover effects ─────────────────────────────────────── */
+.video-card-inner {
+  position: relative;
+}
+
+.video-card-inner::after {
+  content: "";
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0;
+  height: 3px;
+  background-color: var(--color-primary-container);
+  transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.video-card-inner:hover::after {
+  width: 100%;
+}
+
+/* ── Input focus state ────────────────────────────────────────────── */
+input:focus,
+textarea:focus {
+  border-bottom-color: var(--color-primary-container) !important;
+  outline: none;
+  box-shadow: none !important;
+}
+
+/* ── Custom scrollbar for dark theme ──────────────────────────────── */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-background);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-surface-highest);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-outline);
+}
